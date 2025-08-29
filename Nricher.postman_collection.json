@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "Nricher - Test Dev FullStack APIs Collection",
+    "_postman_id": "f4d3b2c1-1234-5678-abcd-9876543210ef",
+    "description": "\uD83D\uDE80 Get started here\nThis collection guides you through the available API endpoints for managing Projects and Analyses. You’ll explore CRUD operations (GET, POST) and see how data flows between them.\n\n\n\n\uD83D\uDD16 How to use this collection\nStep 1: Send requests\nThe collection contains ready-to-use requests for:\nProjects (/projects)\nAnalyses (/projects/:projectId/analyses, /analyses/:id)\n\nClick Send on any request to see it in action.\n\n\n\nStep 2: View responses\nCheck the response tab after sending a request:\nStatus code (200 OK, 201 Created, 404 Not Found, etc.)\nResponse time\nResponse size\n\n\n\n\nStep 3: Send new Body data\nWhen creating new resources (Projects or Analyses), add data in the Body tab.\nExample for creating a Project:\n\n\nJSON\n\n\n\n\n\n\n\n\n{\n  \"name\": \"My New Project\",\n  \"accessUserIds\": [2, 3]\n}\n\n\nExample for creating an Analysis:\n\n\nJSON\n\n\n\n\n\n\n\n\n{\n  \"name\": \"Market Analysis Report\"\n}\n\n\n\n\n\nStep 4: Update variables\nThe collection includes a variable called base_url.\nBy default, it may point to http://localhost:3000.\nUpdate it to match your server’s endpoint if needed.\n\n\n\n\nStep 5: Explore project-analysis relationship\nFirst create a Project.\nThen use its id to create or fetch Analyses under that project.\nYou can also directly fetch a single Analysis via /analyses/:id.\n\n\n\n\n\uD83D\uDCAA Pro tips\nUse folders to keep Projects and Analyses organized.\nAdd scripts in the Tests tab to validate API responses (e.g., check status codes, IDs, etc.).\n\n\n\n",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Projects",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-user-id",
+            "value": "1"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/projects",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["projects"]
+        }
+      }
+    },
+    {
+      "name": "Get Project By ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-user-id", "value": "1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/projects/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["projects", "1"]
+        }
+      }
+    },
+    {
+      "name": "Create Project",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-user-id", "value": "1" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Project A\",\n  \"accessUserIds\": [2,3]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/projects",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["projects"]
+        }
+      }
+    },
+    {
+      "name": "Get Analyses for Project",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-user-id", "value": "1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/projects/1/analyses",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["projects","1","analyses"]
+        }
+      }
+    },
+    {
+      "name": "Create Analysis for Project",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "x-user-id", "value": "1" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Analysis A\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/projects/1/analyses",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["projects","1","analyses"]
+        }
+      }
+    },
+    {
+      "name": "Get Analysis by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "x-user-id", "value": "1" }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/analyses/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["analyses","1"]
+        }
+      }
+    }
+  ]
+}

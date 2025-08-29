@@ -1,0 +1,34 @@
+{
+  "name": "test-dev-fullstack",
+  "version": "1.0.0",
+  "description": "## Contexte Dans le cadre de cet exercice, nous souhaitons mettre en place une API qui gère des projets et des analyses avec une gestion fine des droits d'accès.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "tsx src/index.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nricher-io/test-dev-fullstack.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Nricher-io/test-dev-fullstack/issues"
+  },
+  "homepage": "https://github.com/Nricher-io/test-dev-fullstack#readme",
+  "dependencies": {
+    "@hono/node-server": "^1.19.0",
+    "@prisma/client": "^6.15.0",
+    "hono": "^4.9.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "prisma": "^6.15.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  },
+  "type": "module"
+}
